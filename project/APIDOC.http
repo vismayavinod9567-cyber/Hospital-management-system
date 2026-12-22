@@ -1,0 +1,123 @@
+# api call for user registration
+###
+POST http://127.0.0.1:8000/user
+Content-Type: application/json
+
+{
+    "username":"shane",
+    "email":"shane@gmail.com",
+    "password":"password1234"
+}
+
+
+# -----------------------------------------------
+
+# api call for token creation
+###
+POST http://127.0.0.1:8000/token
+Content-Type: application/json
+
+{
+    "username":"athira",
+    "email":"athira@gmail.com",
+    "password":"password123"
+}
+
+# ------------------------------------------------
+###
+# api call token creation
+@token=287fb2332039d346a89faa20f84050dcc100bcc6
+# --------------------------------------------------
+
+# api call for appointment creation
+###
+POST http://127.0.0.1:8000/appointment
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "patient_name":"rinuriya",
+    "doctor_name":"anu",
+    "department":"Cardiology",
+    "reason":"chest pain",
+    "status":"Pending"
+}
+
+# --------------------------------------
+
+# api call for Booking appoinments
+
+###
+GET http://127.0.0.1:8000/appointment
+Content-Type: application/json
+Authorization: Token {{token}}
+
+# -----------------------------------------
+
+# api call for get detail appointment
+###
+GET http://127.0.0.1:8000/detail/7
+Content-Type: application/json
+Authorization:  Token {{token}}
+
+# ----------------------------------------
+
+# api call for update appointement
+###
+PUT http://127.0.0.1:8000/detail/5
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+     "patient_name": "anuriya",
+  "doctor_name": "anu",
+  "department": "Cardiology",
+  "appointment_date": "2026-09-28",
+  "appointment_time": "16:02:21.041773",
+  "reason": "chest pain"
+}
+
+# ------------------------------------
+
+# api call for partial updation of appointment
+###
+PATCH http://127.0.0.1:8000/detail/1
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "reason":"pain"
+}
+
+# ----------------------------------------
+
+# api call for delete appointment
+###
+DELETE http://127.0.0.1:8000/delete/3
+Content-Type: application/json
+Authorization: Token {{token}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
